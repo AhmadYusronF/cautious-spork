@@ -1,0 +1,32 @@
+{
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "joi": "^18.1.2",
+    "jsonwebtoken": "^9.0.3",
+    "nanoid": "^5.1.9",
+    "pg": "^8.20.0"
+  },
+  "name": "openjob-restful-api-v1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.2.1",
+    "eslint-config-dicodingacademy": "^0.9.5",
+    "globals": "^17.5.0",
+    "node-pg-migrate": "^8.0.4",
+    "nodemon": "^3.1.14"
+  },
+  "scripts": {
+    "start:dev": "nodemon src/server.js",
+    "migrate": "node-pg-migrate",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
