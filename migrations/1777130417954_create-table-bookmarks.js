@@ -17,10 +17,12 @@ export const up = (pgm) => {
     },
     job_id: {
       type: 'varchar(50)',
+      references: 'jobs',
       notNull: true,
     },
     user_id: {
       type: 'varchar(50)',
+      references: 'users',
       notNull: true,
     },
   });

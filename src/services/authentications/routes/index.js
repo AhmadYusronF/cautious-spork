@@ -10,11 +10,17 @@ import {
   logout,
   refreshToken,
 } from '../controller/authentications-controller.js';
+import authenticateToken from '../../../middlewares/auth.js';
 
 const router = Router();
 
 router.post('/', validate(postAuthenticationsPayloadScheme), login);
 router.put('/', validate(putAuthenticationsPayloadScheme), refreshToken);
-router.delete('/', validate(deleteAuthenticationPayloadScheme), logout);
+router.delete(
+  '/',
+  authenticateToken,
+  validate(deleteAuthenticationPayloadScheme),
+  logout,
+);
 
 export default router;

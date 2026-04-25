@@ -5,8 +5,7 @@ import bookmarksRepositories from '../repositories/bookmarks-repositories.js';
 
 export const addBookmark = async (req, res, next) => {
   const { jobId } = req.params;
-  const userId = req.user;
-
+  const { userId } = req.user;
   const bookmark = await bookmarksRepositories.addBookmark({ jobId, userId });
 
   if (!bookmark) {
@@ -17,9 +16,9 @@ export const addBookmark = async (req, res, next) => {
 };
 
 export const deleteBookmark = async (req, res, next) => {
-  const id = req.user;
+  const { userId } = req.user;
 
-  const bookmark = await bookmarksRepositories.deleteBookmark(id);
+  const bookmark = await bookmarksRepositories.deleteBookmark(userId);
   if (!bookmark) {
     return next(new NotFoundError('Bookmark tidak ditemukan'));
   }

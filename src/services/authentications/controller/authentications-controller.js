@@ -17,9 +17,9 @@ export const login = async (req, res, next) => {
     return next(new AuthenticationError('Kredensial yang Anda berikan salah'));
   }
 
-  const accessToken = await TokenManager.generateAccesToken(userId);
+  const accessToken = await TokenManager.generateAccesToken({ userId });
 
-  const refreshToken = await TokenManager.generateRefreshToken(userId);
+  const refreshToken = await TokenManager.generateRefreshToken({ userId });
 
   await authenticationsRepositories.addRefreshToken(refreshToken);
 
@@ -38,7 +38,7 @@ export const refreshToken = async (req, res, next) => {
     return next(new InvariantError('Refresh token tidak valid'));
   }
 
-  const id  = TokenManager.verifyRefreshTokey(refreshToken);
+  const id = TokenManager.verifyRefreshTokey(refreshToken);
   const accessToken = TokenManager.generateAccesToken(id);
 
   return response(res, 200, 'Acces token berhasil diperbaruhi', {

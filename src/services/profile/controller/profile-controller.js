@@ -3,9 +3,9 @@ import response from '../../../utils/response.js';
 import profileRepositories from '../repositories/profile-repositories.js';
 
 export const getProfile = async (req, res, next) => {
-  const id = req.user;
+  const { userId } = req.user;
 
-  const profile = await profileRepositories.getProfile(id);
+  const profile = await profileRepositories.getProfile(userId);
 
   if (!profile) {
     return next(new NotFoundError('Profile tidak ditemukan'));
@@ -15,9 +15,9 @@ export const getProfile = async (req, res, next) => {
 };
 
 export const getProfileApplications = async (req, res, next) => {
-  const id = req.user;
+  const { userId } = req.user;
 
-  const applications = await profileRepositories.getProfileApplications(id);
+  const applications = await profileRepositories.getProfileApplications(userId);
 
   if (!applications) {
     return next(new NotFoundError('Application tidak ditemukan'));
@@ -29,9 +29,9 @@ export const getProfileApplications = async (req, res, next) => {
 };
 
 export const getProfileBookmarks = async (req, res, next) => {
-  const id = req.user;
+  const { userId } = req.user;
 
-  const bookmarks = await profileRepositories.getProfileBookmarks(id);
+  const bookmarks = await profileRepositories.getProfileBookmarks(userId);
 
   if (!bookmarks) {
     return next(new NotFoundError('Bookmart tidak ditemukan'));
